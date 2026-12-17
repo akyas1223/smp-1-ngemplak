@@ -1,0 +1,249 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+::selection {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+@layer components {
+    .site-shell {
+        background: #f8fafc;
+        color: #0f172a;
+    }
+
+    .wrap {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+
+    .site-header {
+        border-bottom: 1px solid rgba(226, 232, 240, .95);
+        background: rgba(255, 255, 255, .94);
+        backdrop-filter: blur(12px);
+    }
+
+    .nav-link {
+        @apply inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-blue-700;
+    }
+
+    .nav-link[aria-current='page'] {
+        @apply bg-blue-50 text-blue-700;
+    }
+
+    .menu-panel {
+        @apply invisible absolute left-0 top-full z-50 w-56 translate-y-1 opacity-0 pt-2 transition duration-150;
+    }
+
+    [data-drop]:hover .menu-panel,
+    [data-drop]:focus-within .menu-panel,
+    [data-drop].is-open .menu-panel {
+        @apply visible translate-y-0 opacity-100;
+    }
+
+    .menu-panel {
+        @apply rounded-lg border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10;
+    }
+
+    .menu-panel a {
+        @apply block rounded-md px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-blue-700;
+    }
+
+    .menu-panel a[aria-current='true'] {
+        @apply bg-blue-50 font-semibold text-blue-700;
+    }
+
+    .icon-button {
+        @apply inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100;
+    }
+
+    .mobile-nav-button,
+    .mobile-nav-link {
+        @apply flex w-full items-center justify-between py-3 text-sm font-medium text-slate-700;
+    }
+
+    .mobile-nav-link.is-active {
+        @apply text-blue-700;
+    }
+
+    .mobile-subnav {
+        @apply block rounded-md px-3 py-2 text-sm text-slate-500 hover:bg-slate-50 hover:text-blue-700;
+    }
+
+    .mobile-subnav.is-active {
+        @apply bg-blue-50 font-medium text-blue-700;
+    }
+
+    .hero {
+        @apply relative isolate overflow-hidden bg-blue-900;
+    }
+
+    .hero-image {
+        @apply absolute inset-0 -z-20 h-full w-full object-cover object-center;
+    }
+
+    .hero-overlay {
+        @apply absolute inset-0 -z-10 bg-gradient-to-r from-blue-950/90 via-blue-800/75 to-blue-500/35;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.16em] text-blue-700;
+    }
+
+    .section {
+        @apply py-14 sm:py-16;
+    }
+
+    .section-title {
+        @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+    }
+
+    .section-heading {
+        @apply mb-8 flex flex-wrap items-end justify-between gap-4;
+    }
+
+    .page-head {
+        @apply border-b border-slate-200 bg-white;
+    }
+
+    .page-head h1 {
+        @apply text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl;
+    }
+
+    .page-head p:last-child {
+        @apply mt-2 max-w-2xl text-sm leading-7 text-slate-500;
+    }
+
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-900/5;
+    }
+
+    .panel {
+        @apply rounded-xl border border-slate-200 bg-white;
+    }
+
+    .thumb {
+        @apply overflow-hidden rounded-lg bg-slate-100;
+    }
+
+    .thumb img {
+        @apply h-full w-full object-cover transition duration-300;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition duration-200;
+    }
+
+    .btn-white {
+        @apply bg-white text-slate-900 hover:bg-blue-50;
+    }
+
+    .btn-ghost {
+        @apply border border-white/50 text-white hover:bg-white/10;
+    }
+
+    .text-link {
+        @apply items-center gap-1 text-sm font-semibold text-blue-700 transition hover:text-blue-900;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800;
+    }
+
+    .field {
+        @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .tag,
+    .tag-alt {
+        @apply text-xs font-semibold uppercase tracking-wider text-blue-700;
+    }
+
+    .tag-alt {
+        @apply text-amber-700;
+    }
+
+    .link-more {
+        @apply text-sm font-semibold text-blue-700 hover:text-blue-900;
+    }
+
+    .h-serif {
+        @apply font-bold tracking-tight text-slate-900;
+    }
+
+    .section-head {
+        @apply mb-8 flex flex-wrap items-end justify-between gap-4;
+    }
+
+    .section-head h2 {
+        @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+    }
+
+    .prose-post {
+        @apply text-base leading-8 text-slate-600;
+    }
+
+    .prose-post > * + * {
+        @apply mt-5;
+    }
+
+    .prose-post h2,
+    .prose-post h3 {
+        @apply font-semibold text-slate-900;
+    }
+
+    .prose-post a {
+        @apply text-blue-700 underline underline-offset-4;
+    }
+
+    .prose-post ul {
+        @apply list-disc pl-6;
+    }
+
+    .prose-post ol {
+        @apply list-decimal pl-6;
+    }
+
+    .prose-post img {
+        @apply rounded-lg;
+    }
+
+    .footer-heading {
+        @apply mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-blue-100;
+    }
+
+    .footer-link {
+        @apply block text-blue-100 transition hover:text-white;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
